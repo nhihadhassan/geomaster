@@ -30,6 +30,8 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // Serve the small logo as it is: Vercel's free image resizing runs out, and the logo then breaks.
+  images: { unoptimized: true },
   async headers() {
     return [
       {
